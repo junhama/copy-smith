@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copysmith - マーケティングコピー生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FF8C42">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🔨</span>
+                <h1>Copysmith</h1>
+            </div>
+            <p class="tagline">クリック一つでバズる書き方に</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label for="product-name">商品・サービス名</label>
+                <input type="text" id="product-name" placeholder="例：手作りジャム、オンライン講座...">
+            </div>
+            
+            <div class="input-group">
+                <label for="product-desc">説明・特徴</label>
+                <textarea id="product-desc" rows="4" placeholder="例：国産素材100%使用。保存料なし。朝食にぴったり..."></textarea>
+            </div>
+            
+            <div class="input-group">
+                <label for="target">ターゲット</label>
+                <input type="text" id="target" placeholder="例：忙しい主婦、健康志向の20代...">
+            </div>
+
+            <div class="tone-selector">
+                <label>トーン</label>
+                <div class="tone-options">
+                    <button class="tone-btn active" data-tone="casual">カジュアル</button>
+                    <button class="tone-btn" data-tone="formal">フォーマル</button>
+                    <button class="tone-btn" data-tone="hype">hype</button>
+                    <button class="tone-btn" data-tone="simple">シンプル</button>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="btn-primary">
+                <span class="btn-icon">⚡</span>
+                コピーを生成
+            </button>
+        </section>
+
+        <section class="output-section hidden" id="output-section">
+            <h2>生成されたコピー</h2>
+            
+            <div class="copy-variants">
+                <div class="copy-card" data-variant="1">
+                    <div class="copy-header">
+                        <span class="copy-label">パターンA</span>
+                        <span class="copy-platform">SNS向け</span>
+                    </div>
+                    <div class="copy-text" id="copy-1"></div>
+                    <button class="copy-btn" data-target="copy-1">📋 コピー</button>
+                    <div class="copy-tip" id="tip-1"></div>
+                </div>
+
+                <div class="copy-card" data-variant="2">
+                    <div class="copy-header">
+                        <span class="copy-label">パターンB</span>
+                        <span class="copy-platform">EC向け</span>
+                    </div>
+                    <div class="copy-text" id="copy-2"></div>
+                    <button class="copy-btn" data-target="copy-2">📋 コピー</button>
+                    <div class="copy-tip" id="tip-2"></div>
+                </div>
+
+                <div class="copy-card" data-variant="3">
+                    <div class="copy-header">
+                        <span class="copy-label">パターンC</span>
+                        <span class="copy-platform">キャッチコピー</span>
+                    </div>
+                    <div class="copy-text" id="copy-3"></div>
+                    <button class="copy-btn" data-target="copy-3">📋 コピー</button>
+                    <div class="copy-tip" id="tip-3"></div>
+                </div>
+            </div>
+
+            <div class="hashtag-section">
+                <h3>おすすめハッシュタグ</h3>
+                <div class="hashtags" id="hashtags"></div>
+                <button class="copy-btn" data-target="hashtags">📋 ハッシュタグをコピー</button>
+            </div>
+
+            <div class="char-count">
+                <h3>文字数チェック</h3>
+                <div class="platform-checks">
+                    <div class="platform-item" id="check-x">
+                        <span class="platform-name">X (Twitter)</span>
+                        <span class="char-status"></span>
+                        <span class="char-count-display"></span>
+                    </div>
+                    <div class="platform-item" id="check-insta">
+                        <span class="platform-name">Instagram</span>
+                        <span class="char-status"></span>
+                        <span class="char-count-display"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>履歴</h2>
+            <div class="history-list" id="history-list">
+                <p class="empty-history">まだ履歴がありません</p>
+            </div>
+        </section>
+
+        <section class="ad-section">
+            <!-- AdSense広告スペース -->
+            <div class="ad-placeholder">
+                <span>広告スペース</span>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">コピーしました！</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
